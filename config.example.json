@@ -1,0 +1,71 @@
+{
+  "exchanges": {
+    "binance": {
+      "api_key": "YOUR_BINANCE_FUTURES_API_KEY",
+      "secret": "YOUR_BINANCE_FUTURES_SECRET",
+      "sandbox": true,
+      "enabled": true
+    }
+  },
+  "telegram": {
+    "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+    "chat_id": "YOUR_TELEGRAM_CHAT_ID",
+    "enabled": true
+  },
+  "trading": {
+    "enabled": false,
+    "default_amount": 100,
+    "max_daily_trades": 20,
+    "stop_loss_percent": 2.0,
+    "take_profit_percent": 3.0,
+    "max_leverage": 10
+  },
+  "strategies": {
+    "level_breakout": {
+      "enabled": true,
+      "min_volume_24h": 300000000,
+      "level_touches_min": 3,
+      "lookback_periods": 100,
+      "level_tolerance": 0.002
+    },
+    "false_breakout": {
+      "enabled": true,
+      "min_volume_24h": 300000000,
+      "false_breakout_threshold": 0.005,
+      "return_time_limit": 5
+    },
+    "impulse": {
+      "enabled": true,
+      "min_volume_24h": 300000000,
+      "impulse_threshold": 0.015,
+      "volume_multiplier": 2.0
+    }
+  },
+  "market_filter": {
+    "min_volume_24h": 300000000,
+    "min_market_cap_rank": 100,
+    "allowed_quote_currencies": ["USDT"],
+    "blacklist": []
+  },
+  "scan_settings": {
+    "scan_interval_seconds": 30,
+    "max_pairs_to_scan": 20,
+    "market_overview_interval_minutes": 30
+  },
+  "pairs": [
+    "BTC/USDT",
+    "ETH/USDT",
+    "BNB/USDT",
+    "XRP/USDT",
+    "SOL/USDT",
+    "ADA/USDT",
+    "DOGE/USDT",
+    "AVAX/USDT",
+    "TRX/USDT",
+    "LINK/USDT"
+  ],
+  "logging": {
+    "level": "INFO",
+    "file": "data/futures_bot.log"
+  }
+}

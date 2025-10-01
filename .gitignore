@@ -1,0 +1,63 @@
+# Crypto Bot .gitignore
+
+# Конфигурационные файлы с секретами
+config.json
+.env
+
+# Данные и логи
+data/*.log
+data/*.db
+data/*.sqlite
+data/trades/
+data/history/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Временные файлы
+*.tmp
+*.temp
+temp/
+
+# Backup files
+*.bak
+*.backup
