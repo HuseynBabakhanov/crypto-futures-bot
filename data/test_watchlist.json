@@ -1,0 +1,11 @@
+{
+  "generated_at": "2025-10-03T07:50:39.217620Z",
+  "min_volume_24h": 300000000.0,
+  "max_pairs": 12,
+  "exclude": [
+    "BTC/USDT",
+    "ETH/USDT"
+  ],
+  "volatility_floor": 0.02,
+  "pairs": []
+}

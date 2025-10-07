@@ -18,7 +18,11 @@
     "max_daily_trades": 20,
     "stop_loss_percent": 2.0,
     "take_profit_percent": 3.0,
-    "max_leverage": 10
+    "max_leverage": 10,
+    "mode": "paper",
+    "max_positions_per_symbol": 1,
+    "paper_log_path": "data/paper_trades.csv",
+    "repeat_cooldown_seconds": 180
   },
   "strategies": {
     "level_breakout": {
@@ -39,12 +43,47 @@
       "min_volume_24h": 300000000,
       "impulse_threshold": 0.015,
       "volume_multiplier": 2.0
+    },
+    "trend_volume": {
+      "enabled": false,
+      "min_volume_24h": 300000000,
+      "trend_timeframes": [
+        "4h",
+        "1h"
+      ],
+      "entry_timeframe": "15m",
+      "execution_timeframe": "5m",
+      "trend_ema_slow": 200,
+      "trend_ema_fast": 50,
+      "trail_ema_period": 20,
+      "volume_ma_period": 10,
+      "volume_spike_threshold": 1.2,
+      "breakout_window": 8,
+      "retest_window": 6,
+      "retest_tolerance": 0.0015,
+      "stop_lookback": 8,
+      "stop_buffer_pct": 0.001,
+      "default_stop_pct": 0.01,
+      "reward_to_risk": 2.0,
+      "rsi_period": 14,
+      "rsi_long_ceiling": 70,
+      "rsi_short_floor": 30,
+      "funding_rate_limit": 0.0003,
+      "delta_window": 10,
+      "obv_window": 5,
+      "trend_slope_window": 5,
+      "pullback_tolerance_pct": 0.01,
+      "lookback_trend": 320,
+      "lookback_entry": 220,
+      "lookback_execution": 180
     }
   },
   "market_filter": {
     "min_volume_24h": 300000000,
     "min_market_cap_rank": 100,
-    "allowed_quote_currencies": ["USDT"],
+    "allowed_quote_currencies": [
+      "USDT"
+    ],
     "blacklist": []
   },
   "scan_settings": {
@@ -67,5 +106,52 @@
   "logging": {
     "level": "INFO",
     "file": "data/futures_bot.log"
+  },
+  "manual_workflow": {
+    "watchlist": {
+      "max_pairs": 12,
+      "min_volume_24h": 300000000,
+      "exclude_heavy_pairs": [
+        "BTC/USDT",
+        "ETH/USDT"
+      ],
+      "volatility_floor": 0.02,
+      "refresh_interval_minutes": 60
+    },
+    "alerts": {
+      "price": {
+        "vwap_deviation_pct": 0.018,
+        "range_breakout_buffer": 0.0015,
+        "daily_high_low_lookback": 5
+      },
+      "volume": {
+        "spike_multiplier": 2.0,
+        "rolling_window": 20,
+        "orderbook_cluster_threshold": 150000
+      },
+      "order_flow": {
+        "imbalance_threshold": 1.5,
+        "depth_levels": 20,
+        "liquidity_vacuum_pct": 0.015
+      },
+      "volatility": {
+        "atr_window": 14,
+        "atr_multiplier": 1.5,
+        "atr_timeframe": "5m"
+      },
+      "risk": {
+        "reward_to_risk": 2.0,
+        "max_consecutive_losses": 4,
+        "pause_minutes_after_limit": 30
+      },
+      "repeat_cooldown_seconds": 180
+    },
+    "risk_management": {
+      "risk_per_trade_pct": 1.0,
+      "daily_loss_limit_pct": 3.0,
+      "position_size_buffer_pct": 0.15,
+      "max_trades_per_session": 12,
+      "account_size_usdt": 1000
+    }
   }
 }

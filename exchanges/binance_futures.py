@@ -23,17 +23,29 @@ class BinanceFuturesManager:
         try:
             binance_config = self.config.get_exchange_config('binance')
             
-            self.exchange = ccxt.binance({
-                'apiKey': binance_config.get('api_key'),
-                'secret': binance_config.get('secret'),
-                'sandbox': binance_config.get('sandbox', True),
+            api_key = (binance_config.get('api_key') or '').strip()
+            secret = (binance_config.get('secret') or '').strip()
+            sandbox_enabled = binance_config.get('sandbox', True)
+
+            exchange_params = {
+                'enableRateLimit': True,
                 'options': {
-                    'defaultType': 'future',  # Фьючерсы
+                    'defaultType': 'future',
                     'adjustForTimeDifference': True,
                 },
-                'enableRateLimit': True,
-            })
-            
+            }
+
+            if sandbox_enabled:
+                exchange_params['sandbox'] = True
+            if api_key and not api_key.upper().startswith('YOUR_'):
+                exchange_params['apiKey'] = api_key
+            if secret and not secret.upper().startswith('YOUR_'):
+                exchange_params['secret'] = secret
+
+            self.exchange = ccxt.binance(exchange_params)
+
+            if hasattr(self.exchange, 'set_sandbox_mode'):
+                self.exchange.set_sandbox_mode(sandbox_enabled)
             logging.info("✅ Binance Futures инициализирован")
             
         except Exception as e:

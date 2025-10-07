@@ -1,0 +1,19 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20251002143051
+Username: DESKTOP-D760KM5\Admin
+RunAs User: DESKTOP-D760KM5\Admin
+Configuration Name: 
+Machine: DESKTOP-D760KM5 (Microsoft Windows NT 10.0.26100.0)
+Host Application: powershell.exe -Command Start-Transcript -Path data\backtests\run.log -Append; Measure-Command { python backtests\level_false_backtest.py } | Out-String; Stop-Transcript
+Process ID: 23440
+PSVersion: 5.1.26100.6584
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.6584
+BuildVersion: 10.0.26100.6584
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is data\backtests\run.log

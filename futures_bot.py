@@ -17,9 +17,10 @@ from typing import Dict, List
 from config.config_manager import ConfigManager
 from exchanges.binance_futures import BinanceFuturesManager
 from strategies.futures_strategies import (
-    LevelBreakoutStrategy, 
-    FalseBreakoutStrategy, 
-    ImpulseStrategy
+    LevelBreakoutStrategy,
+    FalseBreakoutStrategy,
+    ImpulseStrategy,
+    TrendVolumeExpansionStrategy
 )
 from utils.logger import setup_colored_logging
 from utils.trading_alerts import TradingAlertsBot
@@ -122,6 +123,14 @@ class CryptoFuturesBot:
             
             self.strategies.append(
                 ImpulseStrategy('Impulse', impulse_config, self.binance_manager)
+            )
+
+            trend_volume_config = self.config.get('strategies.trend_volume', {
+                'enabled': True,
+            }) or {'enabled': True}
+
+            self.strategies.append(
+                TrendVolumeExpansionStrategy('TrendVolumeExpansion', trend_volume_config, self.binance_manager)
             )
             
             logging.info(f"✅ Инициализировано {len(self.strategies)} стратегий")
@@ -243,6 +252,8 @@ class CryptoFuturesBot:
                     await self.alert_bot.send_false_breakout_alert(analysis)
                 elif strategy_name == 'Impulse':
                     await self.alert_bot.send_impulse_alert(analysis)
+                elif strategy_name == 'TrendVolumeExpansion':
+                    await self.alert_bot.send_trend_volume_alert(analysis)
             
             # Логирование подробностей сигнала
             current_price = analysis.get('current_price', 0)

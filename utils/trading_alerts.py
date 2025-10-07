@@ -194,6 +194,101 @@ class TradingAlertsBot:
             logging.error(f"❌ Ошибка отправки обзора рынка: {e}")
             return False
     
+
+    async def send_trend_volume_alert(self, signal_data: Dict[str, Any]):
+        """Send Trend + Volume expansion setup alert."""
+        if not self.bot or not self.chat_id:
+            return False
+
+        signal = (signal_data or {}).get("entry_signal") or {}
+        if not signal or not signal.get("direction"):
+            return False
+
+        try:
+            direction = signal.get("direction", "").upper()
+            emoji = "🚀" if direction == "LONG" else "📉"
+            symbol = signal_data.get("symbol", "Unknown")
+            price = signal.get("entry_price") or signal_data.get("current_price")
+            volume_context = signal_data.get("volume_context", {}) or {}
+            trend_context = signal_data.get("trend_context", {}) or {}
+            price_action = signal_data.get("price_action", {}) or {}
+            filters = signal_data.get("filters", {}) or {}
+            risk_context = signal_data.get("risk_context", {}) or {}
+
+            spike_percent = volume_context.get("spike_percent")
+            obv_slope = volume_context.get("obv_slope")
+            delta_ratio = volume_context.get("delta_ratio")
+            confidence = trend_context.get("confidence")
+            breakout_level = price_action.get("breakout_level")
+            pattern = price_action.get("pattern") or "-"
+            trail = signal.get("trail")
+            stop = signal.get("stop")
+            target = signal.get("target")
+            rr = risk_context.get("reward_to_risk")
+            funding_rate = filters.get("funding_rate")
+            rsi_value = filters.get("rsi_value")
+
+            def fmt(value, digits=4, default="-"):
+                if value is None:
+                    return default
+                try:
+                    return f"{float(value):.{digits}f}"
+                except (TypeError, ValueError):
+                    return default
+
+            price_text = f"${fmt(price, 4)}" if price is not None else "-"
+            spike_text = f"+{float(spike_percent):.1f}%" if isinstance(spike_percent, (int, float)) else "-"
+            obv_text = fmt(obv_slope, 3)
+            delta_text = f"{float(delta_ratio) * 100:.1f}%" if isinstance(delta_ratio, (int, float)) else "-"
+            confidence_text = f"{float(confidence) * 100:.0f}%" if isinstance(confidence, (int, float)) else "-"
+            breakout_text = fmt(breakout_level, 4)
+            trail_text = fmt(trail, 4)
+            stop_text = fmt(stop, 4)
+            target_text = fmt(target, 4)
+            rr_text = fmt(rr, 2)
+            funding_text = f"{float(funding_rate) * 100:.3f}%" if isinstance(funding_rate, (int, float)) else "-"
+            rsi_text = fmt(rsi_value, 1)
+
+            rsi_flag = "OK" if filters.get("rsi_ok", True) else "CHK"
+            funding_flag = "OK" if filters.get("funding_ok", True) else "CHK"
+            delta_flag = "OK" if filters.get("delta_ok", True) else "CHK"
+
+            tf_entry = signal_data.get("entry_timeframe", "15m")
+            tf_exec = signal_data.get("execution_timeframe", "5m")
+            tv_symbol = symbol.replace('/', '')
+            breakout_ok = "YES" if price_action.get("m15_breakout") else "NO"
+
+            message = f"""
+{emoji} <b>TREND + VOLUME SETUP</b>
+
+<b>Symbol:</b> {symbol}
+<b>Direction:</b> {direction or '-'}
+<b>Price:</b> {price_text}
+<b>Trend:</b> bias {trend_context.get('bias', '-')} | confidence {confidence_text}
+<b>Volume spike:</b> {spike_text} | OBV slope {obv_text} | Δ {delta_text}
+<b>M15 breakout:</b> {breakout_ok} @ {breakout_text}
+<b>M5 pattern:</b> {pattern}
+<b>Timeframes:</b> {tf_entry} ➝ {tf_exec}
+
+<b>Risk plan:</b> stop {stop_text} | target {target_text} | R:R {rr_text} | trail EMA {trail_text}
+<b>Filters:</b> RSI {rsi_flag} ({rsi_text}) · Funding {funding_flag} ({funding_text}) · Delta {delta_flag} ({delta_text})
+
+<b>TradingView:</b> <a href="https://www.tradingview.com/chart/?symbol=BINANCE:{tv_symbol}">Open chart</a>
+"""
+
+            await self.bot.send_message(
+                chat_id=self.chat_id,
+                text=message,
+                parse_mode=ParseMode.HTML,
+                disable_web_page_preview=True
+            )
+            logging.info(f"✅ Sent trend volume alert for {symbol}")
+            return True
+        except Exception as exc:
+            logging.error(f"Failed to send trend volume alert: {exc}")
+            return False
+
+
     async def send_error_alert(self, error_message: str, context: str = ""):
         """Отправка алерта об ошибке"""
         if not self.bot or not self.chat_id:
